@@ -150,8 +150,8 @@ def add_experience_section(lines, resume_data):
         date = escape_latex(job.get('date', '') or job.get('dates', ''))
         lines.append(f'\\textbf{{{title}}}, \\textit{{{company}}} \\hfill {date}')
         if job.get('technologies'):
-            tech_str = ', '.join(escape_latex(t) for t in job['technologies'])
-            lines.append(f'\\\\\\texttt{{\\small {tech_str}}}')
+            tech_str = ', '.join(f'\\texttt{{{escape_latex(t)}}}' for t in job['technologies'])
+            lines.append(f'\\\\{{\\small {tech_str}}}')
         lines.append('\\\\[-2pt]')
         lines.extend(description_lines(job))
         lines.append('')
@@ -234,8 +234,8 @@ def add_projects_section(lines, resume_data):
         if description:
             lines.append(f'{description}\\\\')
         if technologies:
-            tech_str = ', '.join(escape_latex(t) for t in technologies)
-            lines.append(f'\\texttt{{\\small {tech_str}}}\\\\')
+            tech_str = ', '.join(f'\\texttt{{{escape_latex(t)}}}' for t in technologies)
+            lines.append(f'{{\\small {tech_str}}}\\\\')
         lines.append('')
 
 
